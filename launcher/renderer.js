@@ -127,7 +127,7 @@ async function play() {
     say("The game couldn't start", error.message, 'bad');
     return buttons({ label: 'Try again', run: check });
   }
-  say('Starting DEADRAW...', 'The launcher closes itself now.', 'good');
+  say('Starting Dead Draw...', 'The launcher closes itself now.', 'good');
 }
 
 ui.recheck.onclick = () => !working && check();

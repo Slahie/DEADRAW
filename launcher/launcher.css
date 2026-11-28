@@ -44,6 +44,16 @@ body {
   letter-spacing: 0.06em;
   text-shadow: 5px 5px 0 var(--blood);
 }
+/* the D that DEAD and DRAW share */
+.logo .shared-d {
+  color: var(--blood);
+  text-shadow: 5px 5px 0 var(--bone);
+}
+.tag {
+  margin: 14px 0 0;
+  font: italic 17px Georgia, serif;
+  color: var(--dust);
+}
 .panel {
   padding: 20px 32px 16px;
   background: var(--panel);

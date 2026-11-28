@@ -1,12 +1,20 @@
+/* Dead Draw: the flat prototype's look. The 3D room replaces most of this in Phase 2; the rule that survives is
+   that the page is always the sharpest, brightest, most readable thing on screen. */
 :root {
   --ink: #0a0806;
   --bone: #efe6d2;
   --blood: #c2241b;
   --dust: #8a7c66;
+  --wood: #2a1b12;
+  --paper: #ece3cb;
+  --page: min(62vh, 44vw);
   color-scheme: dark;
 }
 * {
   box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
 }
 html,
 body {
@@ -14,14 +22,40 @@ body {
   margin: 0;
   background: var(--ink);
   color: var(--bone);
-  font-family: 'Arial Narrow', system-ui, sans-serif;
+  font-family: Georgia, 'Times New Roman', serif;
   user-select: none;
   overflow: hidden;
 }
+button {
+  font: inherit;
+  color: var(--bone);
+  background: transparent;
+  border: 1px solid var(--dust);
+  padding: 8px 18px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  border-color: var(--bone);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+kbd {
+  font: 11px/1 Consolas, monospace;
+  color: var(--dust);
+  margin-left: 6px;
+}
+.screen {
+  position: fixed;
+  inset: 0;
+}
+
+/* ---- Title ---------------------------------------------------------------------------------------------- */
 .title {
-  height: 100%;
   display: grid;
   place-content: center;
+  justify-items: center;
   text-align: center;
   background: radial-gradient(ellipse at 50% 40%, #2a1610 0%, var(--ink) 70%);
 }
@@ -33,38 +67,515 @@ body {
   color: var(--bone);
   text-shadow: 0.04em 0.04em 0 var(--blood);
 }
-.prompt {
-  margin: 1.5em 0 0;
-  font-size: 22px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--dust);
-  animation: blink 1.4s steps(2, start) infinite;
+/* the D that DEAD and DRAW share */
+.logo .shared-d {
+  color: var(--blood);
+  text-shadow: 0.04em 0.04em 0 var(--bone);
 }
-@keyframes blink {
-  to {
-    visibility: hidden;
-  }
+.tagline {
+  margin: 1.2em 0 0;
+  font-size: clamp(16px, 1.8vw, 24px);
+  font-style: italic;
+  color: var(--dust);
+}
+.menu {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 2.2em;
+}
+.menu button {
+  min-width: 170px;
+  font-size: 18px;
+}
+.menu button:first-child:not(:disabled) {
+  background: var(--blood);
+  border-color: var(--blood);
+}
+.menu button:first-child kbd {
+  color: #f0c9c4;
+}
+.title-note {
+  min-height: 1.4em;
+  margin: 1.2em 0 0;
+  font-size: 14px;
+  color: var(--blood);
 }
 .foot {
   position: fixed;
   left: 24px;
   right: 24px;
-  bottom: 18px;
+  bottom: 16px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
+  font: 13px Consolas, monospace;
   color: var(--dust);
 }
-.foot button {
-  font: inherit;
-  color: var(--bone);
-  background: transparent;
-  border: 1px solid var(--dust);
-  padding: 6px 16px;
-  cursor: pointer;
+
+/* ---- The table ------------------------------------------------------------------------------------------ */
+.table {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 25vh 1fr;
+  column-gap: 3vw;
+  padding: 1vh 2vw 2vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(214, 170, 84, 0.2) 0%, transparent 55%),
+    linear-gradient(#150e09 0%, #150e09 27vh, var(--wood) 27vh, #1c120b 100%);
 }
-.foot button:hover {
+/* the room dims as candles go out; the page (above this layer) stays readable */
+.table::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 60%, transparent 30%, #000 100%);
+  opacity: 0.35;
+  transition: opacity 1.5s;
+}
+.table[data-candles='2']::after {
+  opacity: 0.6;
+}
+.table[data-candles='1']::after {
+  opacity: 0.85;
+}
+.table[data-candles='0']::after {
+  opacity: 1;
+  background: #000;
+  transition: opacity 2.2s;
+}
+
+/* The Artist (a stand-in face until the 3D character in Phase 2) */
+.artist-side {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2vw;
+  min-height: 0;
+}
+.artist {
+  height: 100%;
+  flex: none;
+  transform-origin: 50% 100%;
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.artist .coat {
+  fill: #0d0907;
+}
+.artist .neck {
+  fill: #b9b09a;
+}
+.artist .mask {
+  fill: #e4dcc6;
+}
+.artist .pit {
+  fill: #0a0806;
+}
+.artist .glint {
+  fill: #fff;
+  transition: r 0.2s;
+}
+.artist .smile,
+.artist .crack {
+  fill: none;
+  stroke: #0a0806;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.artist .crack {
+  stroke-width: 1;
+}
+.artist .head {
+  transform-origin: 110px 110px;
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.artist.tilt-left .head {
+  transform: rotate(-9deg);
+}
+.artist.tilt-right .head {
+  transform: rotate(8deg);
+}
+.artist.lean {
+  transform: scale(1.12) translateY(4%);
+}
+.artist.stare .glint {
+  r: 3;
+}
+.artist.laugh .head {
+  animation: laugh 0.14s linear 6 alternate;
+}
+@keyframes laugh {
+  to {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+.speech {
+  flex: 0 1 46vw;
+  align-self: center;
+  min-width: 0;
+}
+.say {
+  min-height: 2.5em;
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 34px);
+  font-style: italic;
+  line-height: 1.2;
+}
+.guesses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-height: 1.6em;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font: 15px Consolas, monospace;
+  color: var(--dust);
+}
+.guesses li.wrong {
+  text-decoration: line-through;
+}
+.guesses li.right {
+  color: #9fd89a;
+}
+
+/* Candles */
+.left,
+.right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3vh;
+  padding-top: 4vh;
+}
+.left {
+  justify-self: end;
+}
+.right {
+  justify-self: start;
+  width: 230px;
+}
+.candles {
+  display: flex;
+  gap: 22px;
+  align-items: flex-end;
+}
+.candle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.candle .wax {
+  width: 26px;
+  height: 92px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #cfc4a6, #f1e9d2 45%, #b9ad8d);
+}
+.candle:nth-child(2) .wax {
+  height: 110px;
+}
+.candle:nth-child(3) .wax {
+  height: 78px;
+}
+.candle .flame {
+  width: 14px;
+  height: 26px;
+  margin-bottom: 3px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 75%, #fff6d0 0%, #ffc04a 45%, #e2531c 100%);
+  box-shadow: 0 0 22px 8px rgba(255, 170, 60, 0.45);
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+.candle:nth-child(2) .flame {
+  animation-duration: 1.2s;
+}
+.candle:nth-child(3) .flame {
+  animation-duration: 0.75s;
+}
+@keyframes flicker {
+  0% {
+    transform: scale(1, 1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(0.92, 1.08) rotate(2deg);
+  }
+  100% {
+    transform: scale(1.05, 0.94) rotate(-1deg);
+  }
+}
+.candle.out .flame {
+  animation: none;
+  background: none;
+  box-shadow: none;
+  width: 2px;
+  height: 26px;
+  border-radius: 0;
+  background: linear-gradient(transparent, rgba(160, 160, 160, 0.35));
+}
+.page-count {
+  margin: 0;
+  font: 14px Consolas, monospace;
+  color: var(--dust);
+}
+
+/* The sketchbook */
+.book {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4vh;
+}
+.paper {
+  width: var(--page);
+  height: var(--page);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(120, 100, 60, 0.08) 1px, transparent 1.2px),
+    radial-gradient(rgba(120, 100, 60, 0.06) 1px, transparent 1.2px);
+  background-size:
+    7px 7px,
+    11px 11px;
+  background-position:
+    0 0,
+    3px 5px;
+  box-shadow:
+    0 0 0 1px #6d624a,
+    -10px 0 0 -2px #cfc5ab,
+    0 18px 40px rgba(0, 0, 0, 0.7);
+}
+#page {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.tools {
+  display: flex;
+  gap: 8px;
+}
+.tools button {
+  padding: 5px 12px;
+  font: 14px Georgia, serif;
+}
+.tools button.on {
   border-color: var(--bone);
+  background: rgba(239, 230, 210, 0.12);
+}
+.table.watching .tools {
+  visibility: hidden;
+}
+.table.watching #page {
+  cursor: default;
+}
+
+/* Timer, prompt card, typed answer */
+.timer {
+  position: relative;
+  width: 132px;
+  height: 132px;
+}
+.timer svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.timer circle {
+  fill: none;
+  stroke-width: 7;
+}
+.timer .track {
+  stroke: rgba(239, 230, 210, 0.12);
+}
+.timer .ring {
+  stroke: var(--bone);
+  stroke-dasharray: 276.46;
+  stroke-dashoffset: 0;
+}
+.timer span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font: 700 46px Consolas, monospace;
+}
+.timer.low .ring {
+  stroke: var(--blood);
+}
+.timer.low span {
+  color: #ff6a5a;
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    transform: scale(1.14);
+  }
+}
+.card {
+  width: 100%;
+  padding: 14px 14px 12px;
+  text-align: center;
+  color: #2a231a;
+  background: #e9dfc4;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  transform: rotate(-2.5deg);
+}
+.card-label {
+  display: block;
+  font: 12px Consolas, monospace;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #7a6c52;
+}
+.card-word {
+  display: block;
+  margin: 6px 0;
+  font: 700 26px/1.1 Georgia, serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.card-note {
+  display: block;
+  font: italic 12px Georgia, serif;
+  color: #7a6c52;
+}
+.card.failed .card-word {
+  color: var(--blood);
+}
+.answer {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+.answer input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 10px;
+  font: 18px Georgia, serif;
+  color: #2a231a;
+  background: #f4ecd6;
+  border: 2px solid #6d624a;
+  outline: none;
+}
+.answer input:focus {
+  border-color: var(--blood);
+}
+.answer.wrong input {
+  animation: nope 0.3s;
+}
+@keyframes nope {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+.answer button {
+  padding: 6px 12px;
+}
+.leave {
+  margin-top: auto;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--dust);
+  border-color: transparent;
+}
+
+/* Death */
+.dead {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  animation: fade 1.6s;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.dead-box {
+  text-align: center;
+}
+.dead-head {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 3vw, 40px);
+  font-style: italic;
+}
+.dead-drawing {
+  width: min(34vh, 320px);
+  height: min(34vh, 320px);
+  background: var(--paper);
+  border: 12px solid #2a1b12;
+  outline: 1px solid #6d624a;
+  transform: rotate(1.5deg);
+}
+.dead-stats {
+  margin: 18px 0 0;
+  font: 15px Consolas, monospace;
+  color: var(--dust);
+}
+
+/* ---- What The Artist sees (F3) --------------------------------------------------------------------------- */
+.debug {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  width: 292px;
+  padding: 10px;
+  font: 12px/1.35 Consolas, monospace;
+  color: #d8f0d0;
+  background: rgba(0, 0, 0, 0.84);
+  border: 1px solid #3c5a3c;
+  pointer-events: none;
+}
+.debug h2 {
+  margin: 0 0 6px;
+  font: 700 12px Consolas, monospace;
+  color: #9fd89a;
+}
+.debug .seen {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+.debug canvas {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  image-rendering: pixelated;
+  border: 1px solid #3c5a3c;
+}
+.debug .row {
+  display: grid;
+  grid-template-columns: 108px 1fr 40px;
+  gap: 6px;
+  align-items: center;
+}
+.debug .bar {
+  height: 8px;
+  background: #1d2a1d;
+}
+.debug .bar i {
+  display: block;
+  height: 100%;
+  background: #6fbf6a;
+}
+.debug .row.said {
+  color: #7d8f7a;
+  text-decoration: line-through;
+}
+.debug .dim {
+  color: #7d8f7a;
 }

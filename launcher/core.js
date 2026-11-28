@@ -177,7 +177,7 @@ async function install(root, release, { onProgress = () => {}, signal } = {}) {
       fs.renameSync(p.game, p.old);
     } catch {
       rmDir(p.next);
-      throw new LauncherError('running', 'DEADRAW is still open. Close the game, then update again.');
+      throw new LauncherError('running', 'Dead Draw is still open. Close the game, then update again.');
     }
   }
   fs.renameSync(top, p.game);

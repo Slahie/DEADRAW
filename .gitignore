@@ -3,3 +3,7 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# Quick, Draw! training data and intermediate training files (see tools/recognition)
+tools/recognition/data/
+__pycache__/

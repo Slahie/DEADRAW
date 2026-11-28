@@ -5,20 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'"
     />
-    <title>DEADRAW</title>
+    <title>Dead Draw</title>
     <link rel="stylesheet" href="src/styles.css" />
   </head>
   <body>
-    <main id="title" class="title">
-      <h1 class="logo">DEADRAW</h1>
-      <p class="prompt">Press any key</p>
-      <footer class="foot">
-        <span id="version"></span>
+    <!-- Title -->
+    <main id="title" class="screen title">
+      <h1 class="logo" aria-label="Dead Draw">DEA<span class="shared-d">D</span>RAW</h1>
+      <p class="tagline">You draw. It guesses. Your life depends on its answer.</p>
+      <nav class="menu">
+        <button id="new-run" type="button" disabled>Loading...</button>
         <button id="quit" type="button">Quit</button>
-      </footer>
+      </nav>
+      <p id="title-note" class="title-note"></p>
+      <footer class="foot"><span id="version"></span><span>F3: what The Artist sees</span></footer>
     </main>
-    <script src="src/js/main.js"></script>
+
+    <!-- The table -->
+    <main id="table" class="screen table" hidden>
+      <section class="artist-side">
+        <svg id="artist" class="artist" viewBox="0 0 220 170" aria-hidden="true">
+          <path class="coat" d="M20 170 C28 128 70 116 92 112 L128 112 C150 116 192 128 200 170 Z" />
+          <path class="neck" d="M98 84 L96 118 L124 118 L122 84 Z" />
+          <g class="head">
+            <ellipse class="mask" cx="110" cy="56" rx="31" ry="52" />
+            <ellipse class="pit" cx="97" cy="44" rx="6.5" ry="12" />
+            <ellipse class="pit" cx="123" cy="44" rx="6.5" ry="12" />
+            <circle class="glint" cx="97" cy="49" r="1.2" />
+            <circle class="glint" cx="123" cy="49" r="1.2" />
+            <path class="smile" d="M80 70 Q84 78 90 80 Q110 92 130 80 Q136 78 140 70" />
+            <path class="crack" d="M118 8 L114 20 L120 27" />
+          </g>
+        </svg>
+        <div class="speech">
+          <p id="say" class="say"></p>
+          <ul id="guesses" class="guesses" aria-label="What The Artist has guessed"></ul>
+        </div>
+      </section>
+
+      <aside class="left">
+        <div id="candles" class="candles" aria-label="Candles left">
+          <div class="candle"><i class="flame"></i><i class="wax"></i></div>
+          <div class="candle"><i class="flame"></i><i class="wax"></i></div>
+          <div class="candle"><i class="flame"></i><i class="wax"></i></div>
+        </div>
+        <p id="page-count" class="page-count"></p>
+      </aside>
+
+      <section class="book">
+        <div class="paper"><canvas id="page"></canvas></div>
+        <div id="tools" class="tools">
+          <button data-tool="pencil" type="button" class="on">Pencil <kbd>B</kbd></button>
+          <button data-tool="eraser" type="button">Eraser <kbd>E</kbd></button>
+          <button data-act="undo" type="button">Undo <kbd>Ctrl Z</kbd></button>
+          <button data-act="clear" type="button">Clear <kbd>Del</kbd></button>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div id="timer" class="timer" aria-label="Seconds left">
+          <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44" /><circle id="timer-ring" class="ring" cx="50" cy="50" r="44" /></svg>
+          <span id="timer-n">30</span>
+        </div>
+        <div id="card" class="card">
+          <span id="card-label" class="card-label">Draw</span>
+          <strong id="card-word" class="card-word"></strong>
+          <span id="card-note" class="card-note">The Artist can't see this.</span>
+        </div>
+        <form id="answer" class="answer" hidden autocomplete="off">
+          <input id="answer-input" type="text" maxlength="40" placeholder="Type your guess" spellcheck="false" />
+          <button type="submit">Guess</button>
+        </form>
+        <button id="leave" class="leave" type="button">Leave the table</button>
+      </aside>
+
+      <!-- Death -->
+      <div id="dead" class="dead" hidden>
+        <div class="dead-box">
+          <p class="dead-head">Another drawing for the collection.</p>
+          <img id="dead-drawing" class="dead-drawing" alt="Your last page" />
+          <p id="dead-stats" class="dead-stats"></p>
+          <nav class="menu">
+            <button id="again" type="button">Sit down again <kbd>Enter</kbd></button>
+            <button id="dead-leave" type="button">Leave</button>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <!-- What The Artist sees (F3) -->
+    <aside id="debug" class="debug" hidden></aside>
+
+    <script type="module" src="src/js/main.js"></script>
   </body>
 </html>

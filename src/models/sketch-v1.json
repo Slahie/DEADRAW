@@ -1,0 +1,2215 @@
+{
+ "name": "sketch-v1",
+ "trained": "2026-11-28",
+ "input": {
+  "size": 28,
+  "ink": 1,
+  "paper": 0
+ },
+ "labels": [
+  "horse",
+  "dog",
+  "cat",
+  "cow",
+  "pig",
+  "rabbit",
+  "mouse",
+  "elephant",
+  "giraffe",
+  "bird",
+  "owl",
+  "duck",
+  "bat",
+  "fish",
+  "shark",
+  "octopus",
+  "frog",
+  "snake",
+  "snail",
+  "spider",
+  "bee",
+  "butterfly",
+  "ant",
+  "scorpion",
+  "banana",
+  "apple",
+  "pizza",
+  "hamburger",
+  "birthday cake",
+  "ice cream",
+  "donut",
+  "mushroom",
+  "carrot",
+  "lollipop",
+  "hot dog",
+  "cookie",
+  "bicycle",
+  "car",
+  "school bus",
+  "airplane",
+  "sailboat",
+  "train",
+  "helicopter",
+  "hot air balloon",
+  "chair",
+  "table",
+  "bed",
+  "door",
+  "key",
+  "candle",
+  "clock",
+  "book",
+  "pencil",
+  "scissors",
+  "television",
+  "light bulb",
+  "ladder",
+  "stairs",
+  "umbrella",
+  "envelope",
+  "fork",
+  "knife",
+  "hammer",
+  "axe",
+  "saw",
+  "microwave",
+  "toilet",
+  "lantern",
+  "hourglass",
+  "camera",
+  "telephone",
+  "sword",
+  "bandage",
+  "syringe",
+  "crown",
+  "hat",
+  "eyeglasses",
+  "shoe",
+  "t-shirt",
+  "guitar",
+  "piano",
+  "drums",
+  "bucket",
+  "broom",
+  "picture frame",
+  "teddy-bear",
+  "snowman",
+  "basketball",
+  "soccer ball",
+  "swing set",
+  "crayon",
+  "eye",
+  "face",
+  "hand",
+  "foot",
+  "tooth",
+  "mouth",
+  "ear",
+  "nose",
+  "skull",
+  "brain",
+  "sun",
+  "moon",
+  "star",
+  "cloud",
+  "lightning",
+  "rain",
+  "tree",
+  "flower",
+  "mountain",
+  "cactus",
+  "tornado",
+  "campfire",
+  "rainbow",
+  "house",
+  "castle",
+  "lighthouse",
+  "tent",
+  "bridge",
+  "windmill",
+  "fence",
+  "jail",
+  "angel",
+  "mermaid",
+  "dragon",
+  "smiley face"
+ ],
+ "layers": [
+  {
+   "type": "conv3x3-relu-pool2",
+   "in": 1,
+   "out": 32
+  },
+  {
+   "type": "conv3x3-relu-pool2",
+   "in": 32,
+   "out": 64
+  },
+  {
+   "type": "conv3x3-relu-pool2",
+   "in": 64,
+   "out": 128
+  },
+  {
+   "type": "dense",
+   "in": 1152,
+   "out": 256,
+   "then": "relu"
+  },
+  {
+   "type": "dense",
+   "in": 256,
+   "out": 126,
+   "then": "softmax"
+  }
+ ],
+ "weights": "sketch-v1.bin",
+ "weightsFormat": "float32 little-endian; per layer: weights then biases; conv weights are [out][in][ky][kx], dense weights are [out][in]; the first dense layer's inputs are ordered [channel][y][x]",
+ "floats": 420222,
+ "data": {
+  "source": "Quick, Draw! Dataset, Google (https://github.com/googlecreativelab/quickdraw-dataset)",
+  "license": "CC BY 4.0",
+  "trainDrawingsPerConcept": 4500,
+  "testDrawingsPerConcept": 500,
+  "note": "Test drawings were never trained on. Accuracy below is measured on them only."
+ },
+ "epochs": 3,
+ "accuracy": {
+  "overall": {
+   "25": {
+    "top1": 0.1327,
+    "top3": 0.3059
+   },
+   "50": {
+    "top1": 0.4385,
+    "top3": 0.6866
+   },
+   "75": {
+    "top1": 0.7147,
+    "top3": 0.8932
+   },
+   "100": {
+    "top1": 0.844,
+    "top3": 0.947
+   }
+  },
+  "perConcept": {
+   "horse": {
+    "tested": 500,
+    "top1_25": 0.092,
+    "top3_25": 0.258,
+    "top1_50": 0.446,
+    "top3_50": 0.742,
+    "top1_75": 0.718,
+    "top3_75": 0.914,
+    "top1_100": 0.792,
+    "top3_100": 0.956,
+    "confusedWith": [
+     "cow",
+     "dog",
+     "elephant"
+    ]
+   },
+   "dog": {
+    "tested": 500,
+    "top1_25": 0.002,
+    "top3_25": 0.036,
+    "top1_50": 0.086,
+    "top3_50": 0.294,
+    "top1_75": 0.226,
+    "top3_75": 0.588,
+    "top1_100": 0.31,
+    "top3_100": 0.746,
+    "confusedWith": [
+     "cow",
+     "horse",
+     "elephant"
+    ]
+   },
+   "cat": {
+    "tested": 500,
+    "top1_25": 0.136,
+    "top3_25": 0.216,
+    "top1_50": 0.482,
+    "top3_50": 0.636,
+    "top1_75": 0.714,
+    "top3_75": 0.858,
+    "top1_100": 0.756,
+    "top3_100": 0.898,
+    "confusedWith": [
+     "pig",
+     "cow",
+     "rabbit"
+    ]
+   },
+   "cow": {
+    "tested": 446,
+    "top1_25": 0.022,
+    "top3_25": 0.081,
+    "top1_50": 0.278,
+    "top3_50": 0.556,
+    "top1_75": 0.538,
+    "top3_75": 0.857,
+    "top1_100": 0.812,
+    "top3_100": 0.975,
+    "confusedWith": [
+     "horse",
+     "pig",
+     "elephant"
+    ]
+   },
+   "pig": {
+    "tested": 500,
+    "top1_25": 0.072,
+    "top3_25": 0.122,
+    "top1_50": 0.264,
+    "top3_50": 0.484,
+    "top1_75": 0.496,
+    "top3_75": 0.794,
+    "top1_100": 0.758,
+    "top3_100": 0.924,
+    "confusedWith": [
+     "cow",
+     "cat",
+     "dog"
+    ]
+   },
+   "rabbit": {
+    "tested": 500,
+    "top1_25": 0.094,
+    "top3_25": 0.266,
+    "top1_50": 0.564,
+    "top3_50": 0.744,
+    "top1_75": 0.794,
+    "top3_75": 0.92,
+    "top1_100": 0.852,
+    "top3_100": 0.956,
+    "confusedWith": [
+     "cat",
+     "bee",
+     "mouse"
+    ]
+   },
+   "mouse": {
+    "tested": 500,
+    "top1_25": 0.01,
+    "top3_25": 0.066,
+    "top1_50": 0.064,
+    "top3_50": 0.288,
+    "top1_75": 0.252,
+    "top3_75": 0.582,
+    "top1_100": 0.374,
+    "top3_100": 0.654,
+    "confusedWith": [
+     "ant",
+     "frog",
+     "pig"
+    ]
+   },
+   "elephant": {
+    "tested": 500,
+    "top1_25": 0.052,
+    "top3_25": 0.164,
+    "top1_50": 0.384,
+    "top3_50": 0.66,
+    "top1_75": 0.674,
+    "top3_75": 0.88,
+    "top1_100": 0.826,
+    "top3_100": 0.938,
+    "confusedWith": [
+     "cow",
+     "horse",
+     "dog"
+    ]
+   },
+   "giraffe": {
+    "tested": 500,
+    "top1_25": 0.12,
+    "top3_25": 0.254,
+    "top1_50": 0.506,
+    "top3_50": 0.714,
+    "top1_75": 0.82,
+    "top3_75": 0.926,
+    "top1_100": 0.904,
+    "top3_100": 0.974,
+    "confusedWith": [
+     "horse",
+     "chair",
+     "broom"
+    ]
+   },
+   "bird": {
+    "tested": 500,
+    "top1_25": 0.11,
+    "top3_25": 0.298,
+    "top1_50": 0.232,
+    "top3_50": 0.556,
+    "top1_75": 0.37,
+    "top3_75": 0.77,
+    "top1_100": 0.54,
+    "top3_100": 0.86,
+    "confusedWith": [
+     "duck",
+     "dragon",
+     "airplane"
+    ]
+   },
+   "owl": {
+    "tested": 500,
+    "top1_25": 0.034,
+    "top3_25": 0.108,
+    "top1_50": 0.274,
+    "top3_50": 0.54,
+    "top1_75": 0.764,
+    "top3_75": 0.924,
+    "top1_100": 0.836,
+    "top3_100": 0.95,
+    "confusedWith": [
+     "skull",
+     "soccer ball",
+     "teddy-bear"
+    ]
+   },
+   "duck": {
+    "tested": 500,
+    "top1_25": 0.116,
+    "top3_25": 0.314,
+    "top1_50": 0.456,
+    "top3_50": 0.684,
+    "top1_75": 0.746,
+    "top3_75": 0.91,
+    "top1_100": 0.77,
+    "top3_100": 0.934,
+    "confusedWith": [
+     "bird",
+     "dragon",
+     "frog"
+    ]
+   },
+   "bat": {
+    "tested": 500,
+    "top1_25": 0.054,
+    "top3_25": 0.188,
+    "top1_50": 0.348,
+    "top3_50": 0.616,
+    "top1_75": 0.71,
+    "top3_75": 0.886,
+    "top1_100": 0.838,
+    "top3_100": 0.942,
+    "confusedWith": [
+     "dragon",
+     "angel",
+     "butterfly"
+    ]
+   },
+   "fish": {
+    "tested": 500,
+    "top1_25": 0.078,
+    "top3_25": 0.214,
+    "top1_50": 0.488,
+    "top3_50": 0.684,
+    "top1_75": 0.842,
+    "top3_75": 0.938,
+    "top1_100": 0.882,
+    "top3_100": 0.942,
+    "confusedWith": [
+     "shark",
+     "cow",
+     "airplane"
+    ]
+   },
+   "shark": {
+    "tested": 500,
+    "top1_25": 0.158,
+    "top3_25": 0.362,
+    "top1_50": 0.588,
+    "top3_50": 0.788,
+    "top1_75": 0.748,
+    "top3_75": 0.918,
+    "top1_100": 0.842,
+    "top3_100": 0.956,
+    "confusedWith": [
+     "airplane",
+     "fish",
+     "dragon"
+    ]
+   },
+   "octopus": {
+    "tested": 500,
+    "top1_25": 0.17,
+    "top3_25": 0.314,
+    "top1_50": 0.612,
+    "top3_50": 0.78,
+    "top1_75": 0.872,
+    "top3_75": 0.95,
+    "top1_100": 0.934,
+    "top3_100": 0.978,
+    "confusedWith": [
+     "spider",
+     "campfire",
+     "frog"
+    ]
+   },
+   "frog": {
+    "tested": 500,
+    "top1_25": 0.032,
+    "top3_25": 0.108,
+    "top1_50": 0.156,
+    "top3_50": 0.388,
+    "top1_75": 0.396,
+    "top3_75": 0.712,
+    "top1_100": 0.492,
+    "top3_100": 0.768,
+    "confusedWith": [
+     "teddy-bear",
+     "dragon",
+     "octopus"
+    ]
+   },
+   "snake": {
+    "tested": 500,
+    "top1_25": 0.296,
+    "top3_25": 0.43,
+    "top1_50": 0.74,
+    "top3_50": 0.852,
+    "top1_75": 0.77,
+    "top3_75": 0.908,
+    "top1_100": 0.818,
+    "top3_100": 0.916,
+    "confusedWith": [
+     "banana",
+     "dragon",
+     "mermaid"
+    ]
+   },
+   "snail": {
+    "tested": 500,
+    "top1_25": 0.068,
+    "top3_25": 0.184,
+    "top1_50": 0.26,
+    "top3_50": 0.658,
+    "top1_75": 0.73,
+    "top3_75": 0.93,
+    "top1_100": 0.934,
+    "top3_100": 0.974,
+    "confusedWith": [
+     "key",
+     "bee",
+     "donut"
+    ]
+   },
+   "spider": {
+    "tested": 500,
+    "top1_25": 0.02,
+    "top3_25": 0.082,
+    "top1_50": 0.214,
+    "top3_50": 0.48,
+    "top1_75": 0.678,
+    "top3_75": 0.86,
+    "top1_100": 0.828,
+    "top3_100": 0.96,
+    "confusedWith": [
+     "sun",
+     "ant",
+     "octopus"
+    ]
+   },
+   "bee": {
+    "tested": 500,
+    "top1_25": 0.082,
+    "top3_25": 0.204,
+    "top1_50": 0.296,
+    "top3_50": 0.62,
+    "top1_75": 0.658,
+    "top3_75": 0.87,
+    "top1_100": 0.862,
+    "top3_100": 0.952,
+    "confusedWith": [
+     "ant",
+     "rabbit",
+     "flower"
+    ]
+   },
+   "butterfly": {
+    "tested": 500,
+    "top1_25": 0.212,
+    "top3_25": 0.412,
+    "top1_50": 0.668,
+    "top3_50": 0.854,
+    "top1_75": 0.866,
+    "top3_75": 0.96,
+    "top1_100": 0.93,
+    "top3_100": 0.974,
+    "confusedWith": [
+     "bat",
+     "angel",
+     "scissors"
+    ]
+   },
+   "ant": {
+    "tested": 500,
+    "top1_25": 0.022,
+    "top3_25": 0.08,
+    "top1_50": 0.296,
+    "top3_50": 0.592,
+    "top1_75": 0.59,
+    "top3_75": 0.832,
+    "top1_100": 0.832,
+    "top3_100": 0.952,
+    "confusedWith": [
+     "cow",
+     "scorpion",
+     "drums"
+    ]
+   },
+   "scorpion": {
+    "tested": 500,
+    "top1_25": 0.036,
+    "top3_25": 0.1,
+    "top1_50": 0.32,
+    "top3_50": 0.47,
+    "top1_75": 0.628,
+    "top3_75": 0.798,
+    "top1_100": 0.834,
+    "top3_100": 0.924,
+    "confusedWith": [
+     "ant",
+     "mermaid",
+     "dragon"
+    ]
+   },
+   "banana": {
+    "tested": 500,
+    "top1_25": 0.484,
+    "top3_25": 0.65,
+    "top1_50": 0.728,
+    "top3_50": 0.898,
+    "top1_75": 0.8,
+    "top3_75": 0.974,
+    "top1_100": 0.864,
+    "top3_100": 0.978,
+    "confusedWith": [
+     "moon",
+     "hot dog",
+     "bandage"
+    ]
+   },
+   "apple": {
+    "tested": 500,
+    "top1_25": 0.07,
+    "top3_25": 0.322,
+    "top1_50": 0.516,
+    "top3_50": 0.648,
+    "top1_75": 0.712,
+    "top3_75": 0.786,
+    "top1_100": 0.948,
+    "top3_100": 0.98,
+    "confusedWith": [
+     "snowman",
+     "bee",
+     "butterfly"
+    ]
+   },
+   "pizza": {
+    "tested": 500,
+    "top1_25": 0.008,
+    "top3_25": 0.094,
+    "top1_50": 0.16,
+    "top3_50": 0.59,
+    "top1_75": 0.552,
+    "top3_75": 0.866,
+    "top1_100": 0.824,
+    "top3_100": 0.94,
+    "confusedWith": [
+     "basketball",
+     "brain",
+     "cookie"
+    ]
+   },
+   "hamburger": {
+    "tested": 500,
+    "top1_25": 0.138,
+    "top3_25": 0.318,
+    "top1_50": 0.634,
+    "top3_50": 0.842,
+    "top1_75": 0.838,
+    "top3_75": 0.968,
+    "top1_100": 0.944,
+    "top3_100": 0.988,
+    "confusedWith": [
+     "tornado",
+     "hot dog",
+     "bucket"
+    ]
+   },
+   "birthday cake": {
+    "tested": 500,
+    "top1_25": 0.026,
+    "top3_25": 0.074,
+    "top1_50": 0.152,
+    "top3_50": 0.434,
+    "top1_75": 0.514,
+    "top3_75": 0.776,
+    "top1_100": 0.916,
+    "top3_100": 0.964,
+    "confusedWith": [
+     "castle",
+     "snowman",
+     "eye"
+    ]
+   },
+   "ice cream": {
+    "tested": 500,
+    "top1_25": 0.514,
+    "top3_25": 0.648,
+    "top1_50": 0.652,
+    "top3_50": 0.802,
+    "top1_75": 0.82,
+    "top3_75": 0.918,
+    "top1_100": 0.92,
+    "top3_100": 0.972,
+    "confusedWith": [
+     "carrot",
+     "hot air balloon",
+     "pizza"
+    ]
+   },
+   "donut": {
+    "tested": 500,
+    "top1_25": 0.008,
+    "top3_25": 0.178,
+    "top1_50": 0.122,
+    "top3_50": 0.454,
+    "top1_75": 0.588,
+    "top3_75": 0.794,
+    "top1_100": 0.924,
+    "top3_100": 0.972,
+    "confusedWith": [
+     "soccer ball",
+     "cookie",
+     "brain"
+    ]
+   },
+   "mushroom": {
+    "tested": 500,
+    "top1_25": 0.042,
+    "top3_25": 0.136,
+    "top1_50": 0.376,
+    "top3_50": 0.684,
+    "top1_75": 0.764,
+    "top3_75": 0.918,
+    "top1_100": 0.892,
+    "top3_100": 0.968,
+    "confusedWith": [
+     "umbrella",
+     "tree",
+     "skull"
+    ]
+   },
+   "carrot": {
+    "tested": 500,
+    "top1_25": 0.184,
+    "top3_25": 0.468,
+    "top1_50": 0.542,
+    "top3_50": 0.824,
+    "top1_75": 0.774,
+    "top3_75": 0.92,
+    "top1_100": 0.882,
+    "top3_100": 0.944,
+    "confusedWith": [
+     "ice cream",
+     "dragon",
+     "campfire"
+    ]
+   },
+   "lollipop": {
+    "tested": 500,
+    "top1_25": 0.15,
+    "top3_25": 0.222,
+    "top1_50": 0.388,
+    "top3_50": 0.548,
+    "top1_75": 0.606,
+    "top3_75": 0.82,
+    "top1_100": 0.898,
+    "top3_100": 0.97,
+    "confusedWith": [
+     "mushroom",
+     "flower",
+     "hot air balloon"
+    ]
+   },
+   "hot dog": {
+    "tested": 500,
+    "top1_25": 0.104,
+    "top3_25": 0.39,
+    "top1_50": 0.43,
+    "top3_50": 0.816,
+    "top1_75": 0.818,
+    "top3_75": 0.96,
+    "top1_100": 0.854,
+    "top3_100": 0.972,
+    "confusedWith": [
+     "hamburger",
+     "mouth",
+     "brain"
+    ]
+   },
+   "cookie": {
+    "tested": 500,
+    "top1_25": 0.046,
+    "top3_25": 0.422,
+    "top1_50": 0.2,
+    "top3_50": 0.74,
+    "top1_75": 0.402,
+    "top3_75": 0.778,
+    "top1_100": 0.83,
+    "top3_100": 0.954,
+    "confusedWith": [
+     "soccer ball",
+     "face",
+     "brain"
+    ]
+   },
+   "bicycle": {
+    "tested": 500,
+    "top1_25": 0.134,
+    "top3_25": 0.18,
+    "top1_50": 0.622,
+    "top3_50": 0.818,
+    "top1_75": 0.846,
+    "top3_75": 0.966,
+    "top1_100": 0.954,
+    "top3_100": 0.994,
+    "confusedWith": [
+     "drums",
+     "train",
+     "key"
+    ]
+   },
+   "car": {
+    "tested": 500,
+    "top1_25": 0.178,
+    "top3_25": 0.452,
+    "top1_50": 0.544,
+    "top3_50": 0.842,
+    "top1_75": 0.824,
+    "top3_75": 0.956,
+    "top1_100": 0.874,
+    "top3_100": 0.978,
+    "confusedWith": [
+     "school bus",
+     "train",
+     "brain"
+    ]
+   },
+   "school bus": {
+    "tested": 500,
+    "top1_25": 0.176,
+    "top3_25": 0.324,
+    "top1_50": 0.62,
+    "top3_50": 0.786,
+    "top1_75": 0.842,
+    "top3_75": 0.976,
+    "top1_100": 0.948,
+    "top3_100": 0.996,
+    "confusedWith": [
+     "car",
+     "cow",
+     "train"
+    ]
+   },
+   "airplane": {
+    "tested": 500,
+    "top1_25": 0.036,
+    "top3_25": 0.264,
+    "top1_50": 0.246,
+    "top3_50": 0.574,
+    "top1_75": 0.638,
+    "top3_75": 0.896,
+    "top1_100": 0.89,
+    "top3_100": 0.964,
+    "confusedWith": [
+     "shark",
+     "star",
+     "dragon"
+    ]
+   },
+   "sailboat": {
+    "tested": 500,
+    "top1_25": 0.29,
+    "top3_25": 0.518,
+    "top1_50": 0.606,
+    "top3_50": 0.81,
+    "top1_75": 0.86,
+    "top3_75": 0.95,
+    "top1_100": 0.952,
+    "top3_100": 0.992,
+    "confusedWith": [
+     "hat",
+     "hamburger",
+     "birthday cake"
+    ]
+   },
+   "train": {
+    "tested": 500,
+    "top1_25": 0.054,
+    "top3_25": 0.208,
+    "top1_50": 0.354,
+    "top3_50": 0.674,
+    "top1_75": 0.646,
+    "top3_75": 0.918,
+    "top1_100": 0.828,
+    "top3_100": 0.968,
+    "confusedWith": [
+     "school bus",
+     "saw",
+     "piano"
+    ]
+   },
+   "helicopter": {
+    "tested": 500,
+    "top1_25": 0.044,
+    "top3_25": 0.156,
+    "top1_50": 0.384,
+    "top3_50": 0.638,
+    "top1_75": 0.83,
+    "top3_75": 0.928,
+    "top1_100": 0.932,
+    "top3_100": 0.978,
+    "confusedWith": [
+     "tornado",
+     "drums",
+     "sun"
+    ]
+   },
+   "hot air balloon": {
+    "tested": 500,
+    "top1_25": 0.098,
+    "top3_25": 0.282,
+    "top1_50": 0.418,
+    "top3_50": 0.714,
+    "top1_75": 0.638,
+    "top3_75": 0.926,
+    "top1_100": 0.808,
+    "top3_100": 0.968,
+    "confusedWith": [
+     "light bulb",
+     "skull",
+     "lantern"
+    ]
+   },
+   "chair": {
+    "tested": 500,
+    "top1_25": 0.05,
+    "top3_25": 0.182,
+    "top1_50": 0.196,
+    "top3_50": 0.496,
+    "top1_75": 0.628,
+    "top3_75": 0.846,
+    "top1_100": 0.912,
+    "top3_100": 0.968,
+    "confusedWith": [
+     "bed",
+     "giraffe",
+     "toilet"
+    ]
+   },
+   "table": {
+    "tested": 500,
+    "top1_25": 0.086,
+    "top3_25": 0.35,
+    "top1_50": 0.288,
+    "top3_50": 0.564,
+    "top1_75": 0.662,
+    "top3_75": 0.84,
+    "top1_100": 0.838,
+    "top3_100": 0.956,
+    "confusedWith": [
+     "swing set",
+     "bed",
+     "piano"
+    ]
+   },
+   "bed": {
+    "tested": 500,
+    "top1_25": 0.108,
+    "top3_25": 0.25,
+    "top1_50": 0.404,
+    "top3_50": 0.626,
+    "top1_75": 0.664,
+    "top3_75": 0.882,
+    "top1_100": 0.828,
+    "top3_100": 0.94,
+    "confusedWith": [
+     "table",
+     "piano",
+     "chair"
+    ]
+   },
+   "door": {
+    "tested": 500,
+    "top1_25": 0.188,
+    "top3_25": 0.704,
+    "top1_50": 0.748,
+    "top3_50": 0.88,
+    "top1_75": 0.83,
+    "top3_75": 0.932,
+    "top1_100": 0.916,
+    "top3_100": 0.968,
+    "confusedWith": [
+     "picture frame",
+     "book",
+     "telephone"
+    ]
+   },
+   "key": {
+    "tested": 500,
+    "top1_25": 0.014,
+    "top3_25": 0.03,
+    "top1_50": 0.312,
+    "top3_50": 0.494,
+    "top1_75": 0.694,
+    "top3_75": 0.854,
+    "top1_100": 0.826,
+    "top3_100": 0.92,
+    "confusedWith": [
+     "guitar",
+     "saw",
+     "drums"
+    ]
+   },
+   "candle": {
+    "tested": 500,
+    "top1_25": 0.046,
+    "top3_25": 0.276,
+    "top1_50": 0.328,
+    "top3_50": 0.678,
+    "top1_75": 0.604,
+    "top3_75": 0.846,
+    "top1_100": 0.874,
+    "top3_100": 0.962,
+    "confusedWith": [
+     "crayon",
+     "pencil",
+     "knife"
+    ]
+   },
+   "clock": {
+    "tested": 500,
+    "top1_25": 0.288,
+    "top3_25": 0.72,
+    "top1_50": 0.676,
+    "top3_50": 0.92,
+    "top1_75": 0.732,
+    "top3_75": 0.906,
+    "top1_100": 0.878,
+    "top3_100": 0.948,
+    "confusedWith": [
+     "cookie",
+     "basketball",
+     "soccer ball"
+    ]
+   },
+   "book": {
+    "tested": 500,
+    "top1_25": 0.062,
+    "top3_25": 0.2,
+    "top1_50": 0.44,
+    "top3_50": 0.714,
+    "top1_75": 0.798,
+    "top3_75": 0.954,
+    "top1_100": 0.888,
+    "top3_100": 0.966,
+    "confusedWith": [
+     "picture frame",
+     "microwave",
+     "door"
+    ]
+   },
+   "pencil": {
+    "tested": 500,
+    "top1_25": 0.086,
+    "top3_25": 0.238,
+    "top1_50": 0.356,
+    "top3_50": 0.668,
+    "top1_75": 0.578,
+    "top3_75": 0.872,
+    "top1_100": 0.756,
+    "top3_100": 0.94,
+    "confusedWith": [
+     "crayon",
+     "knife",
+     "hot dog"
+    ]
+   },
+   "scissors": {
+    "tested": 500,
+    "top1_25": 0.072,
+    "top3_25": 0.184,
+    "top1_50": 0.45,
+    "top3_50": 0.686,
+    "top1_75": 0.834,
+    "top3_75": 0.96,
+    "top1_100": 0.912,
+    "top3_100": 0.976,
+    "confusedWith": [
+     "guitar",
+     "rabbit",
+     "bicycle"
+    ]
+   },
+   "television": {
+    "tested": 500,
+    "top1_25": 0.012,
+    "top3_25": 0.168,
+    "top1_50": 0.184,
+    "top3_50": 0.614,
+    "top1_75": 0.416,
+    "top3_75": 0.906,
+    "top1_100": 0.92,
+    "top3_100": 0.98,
+    "confusedWith": [
+     "picture frame",
+     "microwave",
+     "drums"
+    ]
+   },
+   "light bulb": {
+    "tested": 500,
+    "top1_25": 0.138,
+    "top3_25": 0.296,
+    "top1_50": 0.53,
+    "top3_50": 0.76,
+    "top1_75": 0.708,
+    "top3_75": 0.952,
+    "top1_100": 0.734,
+    "top3_100": 0.966,
+    "confusedWith": [
+     "hot air balloon",
+     "skull",
+     "sun"
+    ]
+   },
+   "ladder": {
+    "tested": 500,
+    "top1_25": 0.282,
+    "top3_25": 0.818,
+    "top1_50": 0.866,
+    "top3_50": 0.928,
+    "top1_75": 0.906,
+    "top3_75": 0.95,
+    "top1_100": 0.94,
+    "top3_100": 0.972,
+    "confusedWith": [
+     "syringe",
+     "lighthouse",
+     "bed"
+    ]
+   },
+   "stairs": {
+    "tested": 500,
+    "top1_25": 0.208,
+    "top3_25": 0.452,
+    "top1_50": 0.82,
+    "top3_50": 0.882,
+    "top1_75": 0.914,
+    "top3_75": 0.948,
+    "top1_100": 0.93,
+    "top3_100": 0.964,
+    "confusedWith": [
+     "ladder",
+     "helicopter",
+     "hamburger"
+    ]
+   },
+   "umbrella": {
+    "tested": 500,
+    "top1_25": 0.196,
+    "top3_25": 0.34,
+    "top1_50": 0.49,
+    "top3_50": 0.712,
+    "top1_75": 0.77,
+    "top3_75": 0.924,
+    "top1_100": 0.906,
+    "top3_100": 0.97,
+    "confusedWith": [
+     "mushroom",
+     "hammer",
+     "axe"
+    ]
+   },
+   "envelope": {
+    "tested": 500,
+    "top1_25": 0.208,
+    "top3_25": 0.39,
+    "top1_50": 0.424,
+    "top3_50": 0.778,
+    "top1_75": 0.714,
+    "top3_75": 0.874,
+    "top1_100": 0.972,
+    "top3_100": 0.982,
+    "confusedWith": [
+     "book",
+     "piano",
+     "bucket"
+    ]
+   },
+   "fork": {
+    "tested": 500,
+    "top1_25": 0.058,
+    "top3_25": 0.15,
+    "top1_50": 0.378,
+    "top3_50": 0.626,
+    "top1_75": 0.72,
+    "top3_75": 0.886,
+    "top1_100": 0.83,
+    "top3_100": 0.928,
+    "confusedWith": [
+     "broom",
+     "hand",
+     "cactus"
+    ]
+   },
+   "knife": {
+    "tested": 500,
+    "top1_25": 0.028,
+    "top3_25": 0.096,
+    "top1_50": 0.262,
+    "top3_50": 0.488,
+    "top1_75": 0.662,
+    "top3_75": 0.856,
+    "top1_100": 0.792,
+    "top3_100": 0.926,
+    "confusedWith": [
+     "sword",
+     "pencil",
+     "saw"
+    ]
+   },
+   "hammer": {
+    "tested": 500,
+    "top1_25": 0.014,
+    "top3_25": 0.064,
+    "top1_50": 0.226,
+    "top3_50": 0.468,
+    "top1_75": 0.718,
+    "top3_75": 0.912,
+    "top1_100": 0.846,
+    "top3_100": 0.95,
+    "confusedWith": [
+     "axe",
+     "mushroom",
+     "broom"
+    ]
+   },
+   "axe": {
+    "tested": 500,
+    "top1_25": 0.024,
+    "top3_25": 0.086,
+    "top1_50": 0.154,
+    "top3_50": 0.376,
+    "top1_75": 0.606,
+    "top3_75": 0.85,
+    "top1_100": 0.794,
+    "top3_100": 0.914,
+    "confusedWith": [
+     "hammer",
+     "tent",
+     "knife"
+    ]
+   },
+   "saw": {
+    "tested": 500,
+    "top1_25": 0.112,
+    "top3_25": 0.288,
+    "top1_50": 0.546,
+    "top3_50": 0.704,
+    "top1_75": 0.812,
+    "top3_75": 0.892,
+    "top1_100": 0.87,
+    "top3_100": 0.922,
+    "confusedWith": [
+     "bat",
+     "key",
+     "knife"
+    ]
+   },
+   "microwave": {
+    "tested": 500,
+    "top1_25": 0.128,
+    "top3_25": 0.526,
+    "top1_50": 0.382,
+    "top3_50": 0.828,
+    "top1_75": 0.764,
+    "top3_75": 0.952,
+    "top1_100": 0.886,
+    "top3_100": 0.988,
+    "confusedWith": [
+     "picture frame",
+     "book",
+     "camera"
+    ]
+   },
+   "toilet": {
+    "tested": 500,
+    "top1_25": 0.008,
+    "top3_25": 0.034,
+    "top1_50": 0.188,
+    "top3_50": 0.444,
+    "top1_75": 0.68,
+    "top3_75": 0.866,
+    "top1_100": 0.876,
+    "top3_100": 0.952,
+    "confusedWith": [
+     "chair",
+     "drums",
+     "shoe"
+    ]
+   },
+   "lantern": {
+    "tested": 500,
+    "top1_25": 0.018,
+    "top3_25": 0.106,
+    "top1_50": 0.186,
+    "top3_50": 0.486,
+    "top1_75": 0.466,
+    "top3_75": 0.784,
+    "top1_100": 0.74,
+    "top3_100": 0.906,
+    "confusedWith": [
+     "toilet",
+     "house",
+     "telephone"
+    ]
+   },
+   "hourglass": {
+    "tested": 500,
+    "top1_25": 0.23,
+    "top3_25": 0.454,
+    "top1_50": 0.678,
+    "top3_50": 0.854,
+    "top1_75": 0.938,
+    "top3_75": 0.98,
+    "top1_100": 0.96,
+    "top3_100": 0.98,
+    "confusedWith": [
+     "helicopter",
+     "lantern",
+     "shark"
+    ]
+   },
+   "camera": {
+    "tested": 500,
+    "top1_25": 0.066,
+    "top3_25": 0.374,
+    "top1_50": 0.166,
+    "top3_50": 0.62,
+    "top1_75": 0.724,
+    "top3_75": 0.88,
+    "top1_100": 0.95,
+    "top3_100": 0.98,
+    "confusedWith": [
+     "donut",
+     "pig",
+     "microwave"
+    ]
+   },
+   "telephone": {
+    "tested": 500,
+    "top1_25": 0.048,
+    "top3_25": 0.134,
+    "top1_50": 0.304,
+    "top3_50": 0.56,
+    "top1_75": 0.61,
+    "top3_75": 0.85,
+    "top1_100": 0.746,
+    "top3_100": 0.89,
+    "confusedWith": [
+     "door",
+     "scorpion",
+     "picture frame"
+    ]
+   },
+   "sword": {
+    "tested": 500,
+    "top1_25": 0.016,
+    "top3_25": 0.082,
+    "top1_50": 0.214,
+    "top3_50": 0.518,
+    "top1_75": 0.666,
+    "top3_75": 0.878,
+    "top1_100": 0.834,
+    "top3_100": 0.95,
+    "confusedWith": [
+     "knife",
+     "broom",
+     "pencil"
+    ]
+   },
+   "bandage": {
+    "tested": 500,
+    "top1_25": 0.234,
+    "top3_25": 0.454,
+    "top1_50": 0.652,
+    "top3_50": 0.814,
+    "top1_75": 0.728,
+    "top3_75": 0.878,
+    "top1_100": 0.86,
+    "top3_100": 0.942,
+    "confusedWith": [
+     "bee",
+     "eye",
+     "microwave"
+    ]
+   },
+   "syringe": {
+    "tested": 500,
+    "top1_25": 0.122,
+    "top3_25": 0.238,
+    "top1_50": 0.346,
+    "top3_50": 0.55,
+    "top1_75": 0.594,
+    "top3_75": 0.816,
+    "top1_100": 0.832,
+    "top3_100": 0.94,
+    "confusedWith": [
+     "sword",
+     "pencil",
+     "knife"
+    ]
+   },
+   "crown": {
+    "tested": 500,
+    "top1_25": 0.182,
+    "top3_25": 0.34,
+    "top1_50": 0.63,
+    "top3_50": 0.784,
+    "top1_75": 0.852,
+    "top3_75": 0.96,
+    "top1_100": 0.906,
+    "top3_100": 0.96,
+    "confusedWith": [
+     "castle",
+     "brain",
+     "dragon"
+    ]
+   },
+   "hat": {
+    "tested": 500,
+    "top1_25": 0.212,
+    "top3_25": 0.372,
+    "top1_50": 0.4,
+    "top3_50": 0.624,
+    "top1_75": 0.77,
+    "top3_75": 0.912,
+    "top1_100": 0.88,
+    "top3_100": 0.966,
+    "confusedWith": [
+     "hamburger",
+     "car",
+     "snail"
+    ]
+   },
+   "eyeglasses": {
+    "tested": 500,
+    "top1_25": 0.02,
+    "top3_25": 0.064,
+    "top1_50": 0.48,
+    "top3_50": 0.768,
+    "top1_75": 0.826,
+    "top3_75": 0.954,
+    "top1_100": 0.906,
+    "top3_100": 0.97,
+    "confusedWith": [
+     "bicycle",
+     "mouse",
+     "car"
+    ]
+   },
+   "shoe": {
+    "tested": 500,
+    "top1_25": 0.046,
+    "top3_25": 0.232,
+    "top1_50": 0.452,
+    "top3_50": 0.65,
+    "top1_75": 0.796,
+    "top3_75": 0.918,
+    "top1_100": 0.802,
+    "top3_100": 0.92,
+    "confusedWith": [
+     "foot",
+     "hat",
+     "bee"
+    ]
+   },
+   "t-shirt": {
+    "tested": 500,
+    "top1_25": 0.282,
+    "top3_25": 0.444,
+    "top1_50": 0.81,
+    "top3_50": 0.9,
+    "top1_75": 0.96,
+    "top3_75": 0.986,
+    "top1_100": 0.974,
+    "top3_100": 0.992,
+    "confusedWith": [
+     "mushroom",
+     "hammer",
+     "dog"
+    ]
+   },
+   "guitar": {
+    "tested": 500,
+    "top1_25": 0.232,
+    "top3_25": 0.408,
+    "top1_50": 0.656,
+    "top3_50": 0.808,
+    "top1_75": 0.868,
+    "top3_75": 0.954,
+    "top1_100": 0.926,
+    "top3_100": 0.978,
+    "confusedWith": [
+     "key",
+     "bee",
+     "scissors"
+    ]
+   },
+   "piano": {
+    "tested": 500,
+    "top1_25": 0.034,
+    "top3_25": 0.132,
+    "top1_50": 0.226,
+    "top3_50": 0.476,
+    "top1_75": 0.51,
+    "top3_75": 0.798,
+    "top1_100": 0.72,
+    "top3_100": 0.912,
+    "confusedWith": [
+     "table",
+     "jail",
+     "bed"
+    ]
+   },
+   "drums": {
+    "tested": 500,
+    "top1_25": 0.098,
+    "top3_25": 0.196,
+    "top1_50": 0.396,
+    "top3_50": 0.694,
+    "top1_75": 0.71,
+    "top3_75": 0.884,
+    "top1_100": 0.834,
+    "top3_100": 0.94,
+    "confusedWith": [
+     "bicycle",
+     "ant",
+     "television"
+    ]
+   },
+   "bucket": {
+    "tested": 500,
+    "top1_25": 0.118,
+    "top3_25": 0.274,
+    "top1_50": 0.494,
+    "top3_50": 0.738,
+    "top1_75": 0.8,
+    "top3_75": 0.93,
+    "top1_100": 0.908,
+    "top3_100": 0.964,
+    "confusedWith": [
+     "lantern",
+     "house",
+     "birthday cake"
+    ]
+   },
+   "broom": {
+    "tested": 500,
+    "top1_25": 0.408,
+    "top3_25": 0.6,
+    "top1_50": 0.614,
+    "top3_50": 0.808,
+    "top1_75": 0.768,
+    "top3_75": 0.904,
+    "top1_100": 0.874,
+    "top3_100": 0.948,
+    "confusedWith": [
+     "pencil",
+     "nose",
+     "candle"
+    ]
+   },
+   "picture frame": {
+    "tested": 500,
+    "top1_25": 0.236,
+    "top3_25": 0.388,
+    "top1_50": 0.4,
+    "top3_50": 0.688,
+    "top1_75": 0.804,
+    "top3_75": 0.962,
+    "top1_100": 0.914,
+    "top3_100": 0.982,
+    "confusedWith": [
+     "microwave",
+     "television",
+     "book"
+    ]
+   },
+   "teddy-bear": {
+    "tested": 492,
+    "top1_25": 0.059,
+    "top3_25": 0.171,
+    "top1_50": 0.404,
+    "top3_50": 0.736,
+    "top1_75": 0.791,
+    "top3_75": 0.939,
+    "top1_100": 0.929,
+    "top3_100": 0.974,
+    "confusedWith": [
+     "owl",
+     "pig",
+     "rabbit"
+    ]
+   },
+   "snowman": {
+    "tested": 500,
+    "top1_25": 0.042,
+    "top3_25": 0.086,
+    "top1_50": 0.582,
+    "top3_50": 0.698,
+    "top1_75": 0.91,
+    "top3_75": 0.964,
+    "top1_100": 0.93,
+    "top3_100": 0.97,
+    "confusedWith": [
+     "owl",
+     "tornado",
+     "hot air balloon"
+    ]
+   },
+   "basketball": {
+    "tested": 500,
+    "top1_25": 0.004,
+    "top3_25": 0.028,
+    "top1_50": 0.204,
+    "top3_50": 0.738,
+    "top1_75": 0.838,
+    "top3_75": 0.952,
+    "top1_100": 0.84,
+    "top3_100": 0.96,
+    "confusedWith": [
+     "pizza",
+     "soccer ball",
+     "bee"
+    ]
+   },
+   "soccer ball": {
+    "tested": 500,
+    "top1_25": 0.024,
+    "top3_25": 0.048,
+    "top1_50": 0.342,
+    "top3_50": 0.572,
+    "top1_75": 0.672,
+    "top3_75": 0.928,
+    "top1_100": 0.776,
+    "top3_100": 0.944,
+    "confusedWith": [
+     "basketball",
+     "cookie",
+     "pizza"
+    ]
+   },
+   "swing set": {
+    "tested": 500,
+    "top1_25": 0.116,
+    "top3_25": 0.308,
+    "top1_50": 0.54,
+    "top3_50": 0.792,
+    "top1_75": 0.808,
+    "top3_75": 0.942,
+    "top1_100": 0.884,
+    "top3_100": 0.962,
+    "confusedWith": [
+     "table",
+     "chair",
+     "fence"
+    ]
+   },
+   "crayon": {
+    "tested": 500,
+    "top1_25": 0.03,
+    "top3_25": 0.166,
+    "top1_50": 0.186,
+    "top3_50": 0.612,
+    "top1_75": 0.334,
+    "top3_75": 0.784,
+    "top1_100": 0.48,
+    "top3_100": 0.802,
+    "confusedWith": [
+     "pencil",
+     "knife",
+     "syringe"
+    ]
+   },
+   "eye": {
+    "tested": 500,
+    "top1_25": 0.418,
+    "top3_25": 0.652,
+    "top1_50": 0.714,
+    "top3_50": 0.824,
+    "top1_75": 0.784,
+    "top3_75": 0.904,
+    "top1_100": 0.894,
+    "top3_100": 0.972,
+    "confusedWith": [
+     "donut",
+     "mouth",
+     "bandage"
+    ]
+   },
+   "face": {
+    "tested": 500,
+    "top1_25": 0.044,
+    "top3_25": 0.286,
+    "top1_50": 0.256,
+    "top3_50": 0.506,
+    "top1_75": 0.412,
+    "top3_75": 0.784,
+    "top1_100": 0.708,
+    "top3_100": 0.946,
+    "confusedWith": [
+     "smiley face",
+     "cookie",
+     "soccer ball"
+    ]
+   },
+   "hand": {
+    "tested": 500,
+    "top1_25": 0.404,
+    "top3_25": 0.596,
+    "top1_50": 0.758,
+    "top3_50": 0.91,
+    "top1_75": 0.916,
+    "top3_75": 0.978,
+    "top1_100": 0.934,
+    "top3_100": 0.98,
+    "confusedWith": [
+     "cactus",
+     "crown",
+     "cloud"
+    ]
+   },
+   "foot": {
+    "tested": 500,
+    "top1_25": 0.168,
+    "top3_25": 0.384,
+    "top1_50": 0.538,
+    "top3_50": 0.768,
+    "top1_75": 0.776,
+    "top3_75": 0.924,
+    "top1_100": 0.844,
+    "top3_100": 0.946,
+    "confusedWith": [
+     "shoe",
+     "nose",
+     "toilet"
+    ]
+   },
+   "tooth": {
+    "tested": 500,
+    "top1_25": 0.068,
+    "top3_25": 0.168,
+    "top1_50": 0.574,
+    "top3_50": 0.752,
+    "top1_75": 0.84,
+    "top3_75": 0.912,
+    "top1_100": 0.846,
+    "top3_100": 0.908,
+    "confusedWith": [
+     "mouth",
+     "apple",
+     "rabbit"
+    ]
+   },
+   "mouth": {
+    "tested": 500,
+    "top1_25": 0.272,
+    "top3_25": 0.578,
+    "top1_50": 0.59,
+    "top3_50": 0.828,
+    "top1_75": 0.752,
+    "top3_75": 0.914,
+    "top1_100": 0.844,
+    "top3_100": 0.936,
+    "confusedWith": [
+     "hot dog",
+     "sailboat",
+     "eye"
+    ]
+   },
+   "ear": {
+    "tested": 500,
+    "top1_25": 0.18,
+    "top3_25": 0.636,
+    "top1_50": 0.6,
+    "top3_50": 0.84,
+    "top1_75": 0.79,
+    "top3_75": 0.904,
+    "top1_100": 0.778,
+    "top3_100": 0.892,
+    "confusedWith": [
+     "moon",
+     "light bulb",
+     "telephone"
+    ]
+   },
+   "nose": {
+    "tested": 500,
+    "top1_25": 0.264,
+    "top3_25": 0.602,
+    "top1_50": 0.608,
+    "top3_50": 0.83,
+    "top1_75": 0.772,
+    "top3_75": 0.906,
+    "top1_100": 0.778,
+    "top3_100": 0.914,
+    "confusedWith": [
+     "foot",
+     "tooth",
+     "lightning"
+    ]
+   },
+   "skull": {
+    "tested": 500,
+    "top1_25": 0.092,
+    "top3_25": 0.318,
+    "top1_50": 0.466,
+    "top3_50": 0.802,
+    "top1_75": 0.718,
+    "top3_75": 0.94,
+    "top1_100": 0.89,
+    "top3_100": 0.97,
+    "confusedWith": [
+     "face",
+     "owl",
+     "hot air balloon"
+    ]
+   },
+   "brain": {
+    "tested": 485,
+    "top1_25": 0.107,
+    "top3_25": 0.287,
+    "top1_50": 0.394,
+    "top3_50": 0.718,
+    "top1_75": 0.635,
+    "top3_75": 0.893,
+    "top1_100": 0.786,
+    "top3_100": 0.955,
+    "confusedWith": [
+     "soccer ball",
+     "cloud",
+     "pizza"
+    ]
+   },
+   "sun": {
+    "tested": 500,
+    "top1_25": 0.03,
+    "top3_25": 0.086,
+    "top1_50": 0.274,
+    "top3_50": 0.514,
+    "top1_75": 0.82,
+    "top3_75": 0.946,
+    "top1_100": 0.95,
+    "top3_100": 0.988,
+    "confusedWith": [
+     "spider",
+     "star",
+     "campfire"
+    ]
+   },
+   "moon": {
+    "tested": 500,
+    "top1_25": 0.184,
+    "top3_25": 0.65,
+    "top1_50": 0.388,
+    "top3_50": 0.672,
+    "top1_75": 0.61,
+    "top3_75": 0.776,
+    "top1_100": 0.634,
+    "top3_100": 0.818,
+    "confusedWith": [
+     "clock",
+     "banana",
+     "cookie"
+    ]
+   },
+   "star": {
+    "tested": 500,
+    "top1_25": 0.132,
+    "top3_25": 0.546,
+    "top1_50": 0.672,
+    "top3_50": 0.856,
+    "top1_75": 0.898,
+    "top3_75": 0.958,
+    "top1_100": 0.934,
+    "top3_100": 0.974,
+    "confusedWith": [
+     "campfire",
+     "windmill",
+     "airplane"
+    ]
+   },
+   "cloud": {
+    "tested": 500,
+    "top1_25": 0.188,
+    "top3_25": 0.408,
+    "top1_50": 0.676,
+    "top3_50": 0.85,
+    "top1_75": 0.84,
+    "top3_75": 0.952,
+    "top1_100": 0.838,
+    "top3_100": 0.928,
+    "confusedWith": [
+     "brain",
+     "rain",
+     "shark"
+    ]
+   },
+   "lightning": {
+    "tested": 500,
+    "top1_25": 0.254,
+    "top3_25": 0.456,
+    "top1_50": 0.676,
+    "top3_50": 0.84,
+    "top1_75": 0.818,
+    "top3_75": 0.908,
+    "top1_100": 0.826,
+    "top3_100": 0.914,
+    "confusedWith": [
+     "stairs",
+     "carrot",
+     "rain"
+    ]
+   },
+   "rain": {
+    "tested": 500,
+    "top1_25": 0.318,
+    "top3_25": 0.494,
+    "top1_50": 0.53,
+    "top3_50": 0.768,
+    "top1_75": 0.724,
+    "top3_75": 0.878,
+    "top1_100": 0.934,
+    "top3_100": 0.964,
+    "confusedWith": [
+     "fence",
+     "crown",
+     "cow"
+    ]
+   },
+   "tree": {
+    "tested": 500,
+    "top1_25": 0.354,
+    "top3_25": 0.504,
+    "top1_50": 0.628,
+    "top3_50": 0.786,
+    "top1_75": 0.816,
+    "top3_75": 0.922,
+    "top1_100": 0.878,
+    "top3_100": 0.958,
+    "confusedWith": [
+     "flower",
+     "mushroom",
+     "brain"
+    ]
+   },
+   "flower": {
+    "tested": 500,
+    "top1_25": 0.054,
+    "top3_25": 0.292,
+    "top1_50": 0.454,
+    "top3_50": 0.776,
+    "top1_75": 0.746,
+    "top3_75": 0.924,
+    "top1_100": 0.89,
+    "top3_100": 0.964,
+    "confusedWith": [
+     "windmill",
+     "mermaid",
+     "bee"
+    ]
+   },
+   "mountain": {
+    "tested": 500,
+    "top1_25": 0.702,
+    "top3_25": 0.86,
+    "top1_50": 0.764,
+    "top3_50": 0.924,
+    "top1_75": 0.8,
+    "top3_75": 0.96,
+    "top1_100": 0.854,
+    "top3_100": 0.95,
+    "confusedWith": [
+     "tent",
+     "crown",
+     "fence"
+    ]
+   },
+   "cactus": {
+    "tested": 500,
+    "top1_25": 0.216,
+    "top3_25": 0.442,
+    "top1_50": 0.622,
+    "top3_50": 0.806,
+    "top1_75": 0.79,
+    "top3_75": 0.914,
+    "top1_100": 0.874,
+    "top3_100": 0.958,
+    "confusedWith": [
+     "hand",
+     "owl",
+     "lighthouse"
+    ]
+   },
+   "tornado": {
+    "tested": 500,
+    "top1_25": 0.238,
+    "top3_25": 0.506,
+    "top1_50": 0.58,
+    "top3_50": 0.866,
+    "top1_75": 0.836,
+    "top3_75": 0.95,
+    "top1_100": 0.914,
+    "top3_100": 0.968,
+    "confusedWith": [
+     "pizza",
+     "snowman",
+     "brain"
+    ]
+   },
+   "campfire": {
+    "tested": 500,
+    "top1_25": 0.116,
+    "top3_25": 0.284,
+    "top1_50": 0.406,
+    "top3_50": 0.686,
+    "top1_75": 0.852,
+    "top3_75": 0.958,
+    "top1_100": 0.916,
+    "top3_100": 0.962,
+    "confusedWith": [
+     "octopus",
+     "bee",
+     "brain"
+    ]
+   },
+   "rainbow": {
+    "tested": 500,
+    "top1_25": 0.63,
+    "top3_25": 0.804,
+    "top1_50": 0.844,
+    "top3_50": 0.954,
+    "top1_75": 0.888,
+    "top3_75": 0.98,
+    "top1_100": 0.934,
+    "top3_100": 0.982,
+    "confusedWith": [
+     "bridge",
+     "tornado",
+     "horse"
+    ]
+   },
+   "house": {
+    "tested": 500,
+    "top1_25": 0.038,
+    "top3_25": 0.252,
+    "top1_50": 0.238,
+    "top3_50": 0.576,
+    "top1_75": 0.78,
+    "top3_75": 0.904,
+    "top1_100": 0.928,
+    "top3_100": 0.976,
+    "confusedWith": [
+     "t-shirt",
+     "lantern",
+     "bucket"
+    ]
+   },
+   "castle": {
+    "tested": 500,
+    "top1_25": 0.112,
+    "top3_25": 0.194,
+    "top1_50": 0.524,
+    "top3_50": 0.696,
+    "top1_75": 0.806,
+    "top3_75": 0.944,
+    "top1_100": 0.89,
+    "top3_100": 0.978,
+    "confusedWith": [
+     "fence",
+     "crown",
+     "birthday cake"
+    ]
+   },
+   "lighthouse": {
+    "tested": 500,
+    "top1_25": 0.062,
+    "top3_25": 0.302,
+    "top1_50": 0.388,
+    "top3_50": 0.672,
+    "top1_75": 0.692,
+    "top3_75": 0.894,
+    "top1_100": 0.85,
+    "top3_100": 0.966,
+    "confusedWith": [
+     "lantern",
+     "windmill",
+     "spider"
+    ]
+   },
+   "tent": {
+    "tested": 500,
+    "top1_25": 0.046,
+    "top3_25": 0.686,
+    "top1_50": 0.39,
+    "top3_50": 0.888,
+    "top1_75": 0.758,
+    "top3_75": 0.962,
+    "top1_100": 0.866,
+    "top3_100": 0.968,
+    "confusedWith": [
+     "swing set",
+     "mountain",
+     "house"
+    ]
+   },
+   "bridge": {
+    "tested": 500,
+    "top1_25": 0.174,
+    "top3_25": 0.424,
+    "top1_50": 0.368,
+    "top3_50": 0.734,
+    "top1_75": 0.526,
+    "top3_75": 0.86,
+    "top1_100": 0.658,
+    "top3_100": 0.896,
+    "confusedWith": [
+     "rainbow",
+     "bed",
+     "table"
+    ]
+   },
+   "windmill": {
+    "tested": 500,
+    "top1_25": 0.016,
+    "top3_25": 0.074,
+    "top1_50": 0.25,
+    "top3_50": 0.532,
+    "top1_75": 0.68,
+    "top3_75": 0.914,
+    "top1_100": 0.906,
+    "top3_100": 0.976,
+    "confusedWith": [
+     "lighthouse",
+     "flower",
+     "angel"
+    ]
+   },
+   "fence": {
+    "tested": 500,
+    "top1_25": 0.172,
+    "top3_25": 0.37,
+    "top1_50": 0.502,
+    "top3_50": 0.818,
+    "top1_75": 0.658,
+    "top3_75": 0.944,
+    "top1_100": 0.722,
+    "top3_100": 0.96,
+    "confusedWith": [
+     "jail",
+     "castle",
+     "bed"
+    ]
+   },
+   "jail": {
+    "tested": 500,
+    "top1_25": 0.054,
+    "top3_25": 0.314,
+    "top1_50": 0.396,
+    "top3_50": 0.604,
+    "top1_75": 0.834,
+    "top3_75": 0.968,
+    "top1_100": 0.902,
+    "top3_100": 0.972,
+    "confusedWith": [
+     "fence",
+     "piano",
+     "ladder"
+    ]
+   },
+   "angel": {
+    "tested": 500,
+    "top1_25": 0.124,
+    "top3_25": 0.282,
+    "top1_50": 0.52,
+    "top3_50": 0.726,
+    "top1_75": 0.756,
+    "top3_75": 0.9,
+    "top1_100": 0.91,
+    "top3_100": 0.982,
+    "confusedWith": [
+     "windmill",
+     "bat",
+     "butterfly"
+    ]
+   },
+   "mermaid": {
+    "tested": 500,
+    "top1_25": 0.068,
+    "top3_25": 0.194,
+    "top1_50": 0.414,
+    "top3_50": 0.67,
+    "top1_75": 0.752,
+    "top3_75": 0.922,
+    "top1_100": 0.874,
+    "top3_100": 0.952,
+    "confusedWith": [
+     "dragon",
+     "hammer",
+     "angel"
+    ]
+   },
+   "dragon": {
+    "tested": 500,
+    "top1_25": 0.044,
+    "top3_25": 0.184,
+    "top1_50": 0.206,
+    "top3_50": 0.518,
+    "top1_75": 0.444,
+    "top3_75": 0.75,
+    "top1_100": 0.566,
+    "top3_100": 0.852,
+    "confusedWith": [
+     "bat",
+     "bird",
+     "angel"
+    ]
+   },
+   "smiley face": {
+    "tested": 500,
+    "top1_25": 0.204,
+    "top3_25": 0.292,
+    "top1_50": 0.292,
+    "top3_50": 0.358,
+    "top1_75": 0.44,
+    "top3_75": 0.612,
+    "top1_100": 0.82,
+    "top3_100": 0.962,
+    "confusedWith": [
+     "face",
+     "cookie",
+     "donut"
+    ]
+   }
+  }
+ }
+}

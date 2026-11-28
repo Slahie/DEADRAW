@@ -1,9 +1,9 @@
 {
   "name": "deadraw-launcher",
   "productName": "DEADRAW Launcher",
-  "version": "1.0.0",
-  "description": "Downloads DEADRAW, keeps it up to date and starts it.",
-  "author": "Slahie",
+  "version": "1.0.1",
+  "description": "Downloads Dead Draw, keeps it up to date and starts it.",
+  "author": "Slahie Studios",
   "main": "main.js",
   "private": true,
   "build": {

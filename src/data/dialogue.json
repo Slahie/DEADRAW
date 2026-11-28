@@ -1,0 +1,79 @@
+{
+  "about": "What The Artist says. Each pool is a situation; the game picks a line from the pool that it hasn't used recently. {thing} is the concept with its article ('a horse'), {Thing} the same with a capital, {word} the bare name. Other fields are named where they are used. Add lines freely: no code changes needed.",
+  "pools": {
+    "greet.first": [
+      "Sit. The sketchbook found you. Good.",
+      "You came. I drew you coming, so you had to."
+    ],
+    "rules.first": [
+      "You draw. I guess. If I cannot tell what it is, a candle goes out.",
+      "I will give you a word. Draw it. If I cannot name it in time, you lose a little light."
+    ],
+    "greet.returning": [
+      "You again. I kept your page.",
+      "Back at my table. I wondered how long it would take.",
+      "Sit down. The chair remembers you.",
+      "I have {deaths} drawings of you now. Shall we make another?"
+    ],
+    "greet.remember": [
+      "Last time you drew {thing}. I still say it was {wrongThing}.",
+      "I have been thinking about your {word}. It looked like {wrongThing}. It still does.",
+      "You made it through {rounds} pages last time. I counted."
+    ],
+    "round.start": ["Draw.", "Begin.", "Show me.", "The pencil. Go on.", "Next page.", "Quickly now."],
+    "idle": [
+      "The page is blank.",
+      "Time is passing. I can hear it.",
+      "I cannot guess what is not there.",
+      "You may begin whenever you would like to live."
+    ],
+    "thinking": [
+      "Hm.",
+      "Keep going.",
+      "More. I almost see it.",
+      "What is that supposed to be...",
+      "Lines. So far I see lines.",
+      "Do not stop there."
+    ],
+    "guess.first": ["Is it {thing}?", "{Thing}?", "I see {thing}.", "That is {thing}. Yes?", "{Thing}. Is it {thing}?"],
+    "guess.again": [
+      "Then {thing}.",
+      "No? {Thing}, then.",
+      "Ah. {Thing}.",
+      "Wait. {Thing}?",
+      "It has become {thing}.",
+      "Now it looks like {thing}.",
+      "Or {thing}."
+    ],
+    "guess.sure": ["{Thing}. Obviously.", "Oh, that is {thing}.", "{Thing}. I am certain.", "That can only be {thing}."],
+    "guess.unsure": [
+      "...{thing}? Perhaps.",
+      "It could be {thing}. It could be anything.",
+      "{Thing}? You are making me guess.",
+      "I want to say {thing}. I do not want to say it loudly."
+    ],
+    "right": ["{Thing}. Yes.", "There it is. {Thing}.", "I knew it was {thing}.", "{Thing}. Your candle may stay."],
+    "right.fast": ["{Thing}. Quick. I like quick.", "{Thing}. Already? Good.", "{Thing}. You barely touched the page."],
+    "right.close": ["{Thing}. With a breath to spare.", "{Thing}. So close to the dark.", "{Thing}. You felt that, didn't you?"],
+    "right.late": ["{Thing}. You could have drawn that sooner.", "Finally. {Thing}.", "{Thing}. We got there. Barely together."],
+    "fail": [
+      "That was supposed to be {thing}?",
+      "{Thing}. I see. No. I do not see.",
+      "Your creativity concerns me.",
+      "{Thing}? Truly? Look at it."
+    ],
+    "fail.guessed": [
+      "I said {wrongThing}. I stand by {wrongThing}.",
+      "It was {thing}? It looks far more like {wrongThing}.",
+      "{Thing}. And yet you drew {wrongThing}."
+    ],
+    "fail.blank": ["You drew nothing. Bold.", "An empty page. I cannot be blamed for that."],
+    "candle.2": ["One candle. Gone.", "A little darker now.", "Two left. They look lonely."],
+    "candle.1": ["One left. Draw carefully.", "Do not look behind you.", "Last candle. I can barely see you. I do not need to."],
+    "death": ["No more candles. Hold still.", "You will make a fine drawing.", "There. Now you match the others."],
+    "reverse.start": ["My turn. Tell me what I am drawing.", "Now you guess. Type it.", "Watch my hand. Say what it is."],
+    "reverse.wrong": ["No.", "Not {guess}.", "{Guess}? Look again.", "Wrong. Keep watching.", "{Guess}. No."],
+    "reverse.right": ["Yes. {Thing}.", "{Thing}. You do have eyes.", "Correct. {Thing}."],
+    "reverse.fail": ["It was {thing}. Obviously.", "{Thing}. A child would have known.", "You did not see {thing}? It was right there."]
+  }
+}

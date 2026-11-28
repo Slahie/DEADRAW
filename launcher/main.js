@@ -1,5 +1,5 @@
 'use strict';
-/* DEADRAW Launcher: the small program DEADRAW-Setup.exe installs. It downloads the game from the GitHub releases
+/* Dead Draw Launcher: the small program DEADRAW-Setup.exe installs. It downloads the game from the GitHub releases
    named in config.json, updates it automatically whenever a newer release is out, and starts it.
    The work is in core.js; this file is the window and the messages between it and that work. */
 const { app, BrowserWindow, ipcMain, shell, Menu } = require('electron');
@@ -32,7 +32,7 @@ function createWindow() {
     show: false,
     useContentSize: true,
     backgroundColor: '#0a0806',
-    title: 'DEADRAW Launcher',
+    title: 'Dead Draw Launcher',
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
