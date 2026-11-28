@@ -1,0 +1,39 @@
+{
+  "name": "deadraw-launcher",
+  "productName": "DEADRAW Launcher",
+  "version": "1.0.0",
+  "description": "Downloads DEADRAW, keeps it up to date and starts it.",
+  "author": "Slahie",
+  "main": "main.js",
+  "private": true,
+  "build": {
+    "appId": "com.slahie.deadraw.launcher",
+    "productName": "DEADRAW Launcher",
+    "electronVersion": "45.5.0",
+    "directories": {
+      "output": "../dist/launcher",
+      "buildResources": "../build"
+    },
+    "files": [
+      "*.js",
+      "*.html",
+      "*.css",
+      "config.json",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "../build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "DEADRAW",
+      "uninstallDisplayName": "DEADRAW",
+      "artifactName": "DEADRAW-Setup.exe",
+      "include": "installer.nsh"
+    }
+  }
+}

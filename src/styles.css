@@ -1,0 +1,70 @@
+:root {
+  --ink: #0a0806;
+  --bone: #efe6d2;
+  --blood: #c2241b;
+  --dust: #8a7c66;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: 'Arial Narrow', system-ui, sans-serif;
+  user-select: none;
+  overflow: hidden;
+}
+.title {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #2a1610 0%, var(--ink) 70%);
+}
+.logo {
+  margin: 0;
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(64px, 14vw, 220px);
+  letter-spacing: 0.06em;
+  color: var(--bone);
+  text-shadow: 0.04em 0.04em 0 var(--blood);
+}
+.prompt {
+  margin: 1.5em 0 0;
+  font-size: 22px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dust);
+  animation: blink 1.4s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+.foot {
+  position: fixed;
+  left: 24px;
+  right: 24px;
+  bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--dust);
+}
+.foot button {
+  font: inherit;
+  color: var(--bone);
+  background: transparent;
+  border: 1px solid var(--dust);
+  padding: 6px 16px;
+  cursor: pointer;
+}
+.foot button:hover {
+  border-color: var(--bone);
+}

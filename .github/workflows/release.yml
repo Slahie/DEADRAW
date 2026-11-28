@@ -1,0 +1,78 @@
+# Every push to main builds DEADRAW and publishes it as a GitHub release. Every installed launcher picks it up the
+# next time it opens and updates by itself.
+#
+# Version: major.minor come from package.json ("0.1.0" -> 0.1), the last number is this workflow's run number,
+# so each push gets a new, higher version (v0.1.7, v0.1.8, ...). Bump major/minor in package.json when you like.
+# Pushes that only change docs (*.md) or editor settings don't make a release.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.vscode/**'
+      - '.gitignore'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Set version
+        id: ver
+        shell: bash
+        run: |
+          base=$(node -p "require('./package.json').version.split('.').slice(0,2).join('.')")
+          version="$base.${{ github.run_number }}"
+          npm version "$version" --no-git-tag-version --allow-same-version
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build game
+        run: npm run build:game
+
+      - name: Zip game
+        run: npm run zip:game
+
+      - name: Build launcher
+        run: npm run build:launcher
+
+      - name: Release notes
+        shell: bash
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          {
+            echo "${MESSAGE:-Manual build}"
+            echo
+            echo "**New players:** download **DEADRAW-Setup.exe** below and run it. The launcher keeps the game up to date by itself."
+          } > dist/release/notes.md
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: DEADRAW v${{ steps.ver.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          body_path: dist/release/notes.md
+          make_latest: true
+          files: |
+            dist/release/DEADRAW-Windows.zip
+            dist/launcher/DEADRAW-Setup.exe

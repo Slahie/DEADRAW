@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'"
+    />
+    <title>DEADRAW Launcher</title>
+    <link rel="stylesheet" href="launcher.css" />
+  </head>
+  <body>
+    <main class="launcher">
+      <section class="hero">
+        <h1 class="logo">DEADRAW</h1>
+      </section>
+
+      <section class="panel">
+        <div class="status">
+          <p id="headline" class="headline">Checking for updates...</p>
+          <p id="detail" class="detail"></p>
+        </div>
+
+        <div id="bar" class="bar" hidden>
+          <div id="fill" class="fill"></div>
+        </div>
+
+        <div class="actions">
+          <button id="primary" class="primary" type="button" disabled>Please wait</button>
+          <button id="secondary" class="secondary" type="button" hidden></button>
+        </div>
+
+        <nav class="links">
+          <button id="recheck" type="button">Check for updates</button>
+          <button id="folder" type="button">Open game folder</button>
+          <button id="page" type="button">Release notes</button>
+          <span id="version" class="version"></span>
+        </nav>
+      </section>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>

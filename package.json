@@ -1,0 +1,42 @@
+{
+  "name": "deadraw",
+  "productName": "DEADRAW",
+  "version": "0.1.0",
+  "description": "DEADRAW",
+  "author": "Slahie",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "node tools/start.cjs",
+    "start:launcher": "node tools/start.cjs launcher",
+    "build:game": "electron-builder --win dir --publish never",
+    "build:launcher": "electron-builder --projectDir launcher --win nsis --publish never",
+    "zip:game": "node tools/zip-game.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.slahie.deadraw",
+    "productName": "DEADRAW",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "src/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.png"
+    }
+  },
+  "allowScripts": {
+    "electron@45.5.0": true,
+    "electron-winstaller": false
+  }
+}
